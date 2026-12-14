@@ -1,8 +1,8 @@
-# Generated from DD99XX (0.11.0) by tools/export_public; do not edit here: changes are made in DD99XX.
+# Generated from DD99XX (0.11.1) by tools/export_public; do not edit here: changes are made in DD99XX.
 cmake_minimum_required(VERSION 3.24)
 project(
     dd99xx_scope
-    VERSION 0.1.0
+    VERSION 0.1.1
     HOMEPAGE_URL "https://github.com/Delta-dev-99/dd99xx_scope"
     LANGUAGES CXX
 )

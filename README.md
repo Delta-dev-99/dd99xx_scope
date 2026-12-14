@@ -1,5 +1,7 @@
 # dd99xx::scope — scope guards
 
+[![CI](https://github.com/Delta-dev-99/dd99xx_scope/actions/workflows/ci.yml/badge.svg)](https://github.com/Delta-dev-99/dd99xx_scope/actions/workflows/ci.yml)
+
 `scope_exit` calls a function when the scope it guards ends, unless it was released first: the cleanup that a
 `try`/`catch` would otherwise do, written once, and run whether the scope ends normally or by an exception. It follows
 the Library Fundamentals TS v3 ([scopeguard.exit]); it is not part of the C++ standard.
@@ -34,8 +36,8 @@ include(FetchContent)
 FetchContent_Declare(
     dd99xx_scope
     GIT_REPOSITORY https://github.com/Delta-dev-99/dd99xx_scope.git
-    GIT_TAG v0.1.0
-    FIND_PACKAGE_ARGS 0.1.0 CONFIG
+    GIT_TAG v0.1.1
+    FIND_PACKAGE_ARGS 0.1.1 CONFIG
 )
 FetchContent_MakeAvailable(dd99xx_scope)
 
@@ -43,18 +45,18 @@ target_link_libraries(my_target PRIVATE dd99xx::scope)
 ```
 
 Or install it (`cmake -B build && cmake --install build --prefix <prefix>`) and use
-`find_package(dd99xx_scope 0.1.0 CONFIG REQUIRED)`. CMake 3.24 or newer.
+`find_package(dd99xx_scope 0.1.1 CONFIG REQUIRED)`. CMake 3.24 or newer.
 
 ### With Bazel
 
 ```starlark
-bazel_dep(name = "dd99xx_scope", version = "0.1.0")
+bazel_dep(name = "dd99xx_scope", version = "0.1.1")
 
 # until the module is in a registry
 git_override(
     module_name = "dd99xx_scope",
     remote = "https://github.com/Delta-dev-99/dd99xx_scope.git",
-    tag = "v0.1.0",
+    tag = "v0.1.1",
 )
 ```
 

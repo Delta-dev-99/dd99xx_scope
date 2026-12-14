@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 dd99
+// SPDX-License-Identifier: Apache-2.0
+
 // Every header of this component declares its names in the component's version namespace (dd99xx_scope_v1):
 // one name per header is named through it, so a header that misses the namespace does not compile.
 // When adding a header, add its first public name here.
