@@ -1,0 +1,60 @@
+# Generated from DD99XX (0.11.0) by tools/export_public; do not edit here: changes are made in DD99XX.
+
+load("//bazel:header_compilation_tests.bzl", "cc_header_compilation_suite", "make_header_map")
+load("@rules_cc//cc:cc_library.bzl", "cc_library")
+load("@rules_cc//cc:cc_test.bzl", "cc_test")
+
+package(default_visibility = ["//visibility:public"])
+
+exports_files([
+    "LICENSE",
+    "NOTICE",
+])
+
+cc_library(
+    name = "scope",
+    hdrs = glob(["include/**/*.hpp"]),
+    strip_include_prefix = "include",
+)
+
+alias(
+    name = "dd99xx_scope",
+    actual = ":scope",
+)
+
+# the name of the same target inside DD99XX
+alias(
+    name = "hosted",
+    actual = ":scope",
+)
+
+cc_library(
+    name = "test_check",
+    testonly = True,
+    hdrs = ["test_support/dd99xx_test/check.hpp"],
+    strip_include_prefix = "test_support",
+    visibility = ["//visibility:private"],
+)
+
+# every header compiles on its own
+cc_header_compilation_suite(
+    name = "header_tests",
+    hdrs_map = make_header_map(glob(["include/**/*.hpp"])),
+    deps = [":scope"],
+)
+
+[cc_test(
+    name = src.removeprefix("tests/").removesuffix(".cpp"),
+    size = "small",
+    srcs = [src] + glob(
+        ["tests/*.hpp"],
+        allow_empty = True,
+    ),
+    deps = [
+        ":test_check",
+        ":scope",
+    ],
+) for src in [
+    "tests/scope_exit_test.cpp",
+    "tests/versioning_test.cpp",
+]]
